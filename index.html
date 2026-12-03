@@ -58,34 +58,30 @@
             font-weight: 300;
         }
 
-        .gift-box-btn {
+        #open-toggle {
+            display: none;
+        }
+
+        .gift-box-container {
+            display: inline-block;
             background: #ffffff;
-            border: none;
             border-radius: 20px;
             padding: 25px 45px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
             cursor: pointer;
             transition: transform 0.2s ease;
-            font-family: inherit;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .gift-box-btn:hover:not(:disabled) {
+        .gift-box-container:hover {
             transform: scale(1.06);
-        }
-
-        .gift-box-btn:disabled {
-            cursor: default;
-            opacity: 0.9;
         }
 
         .gift-icon {
             font-size: 6rem;
             display: block;
             animation: shake 2.5s infinite;
-        }
-
-        .gift-box-btn:disabled .gift-icon {
-            animation: none;
         }
 
         .click-me {
@@ -107,6 +103,14 @@
             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
             margin-top: 20px;
             text-align: left;
+        }
+
+        #open-toggle:checked ~ .gift-box-container {
+            display: none;
+        }
+
+        #open-toggle:checked ~ .voucher {
+            display: block;
         }
 
         .voucher h2 {
@@ -223,10 +227,11 @@
     <section class="gift-section">
         <p class="intro-text">Tanto per rimanere con lo stile familiare... un bel...</p>
 
-        <button type="button" class="gift-box-btn" id="giftBtn">
+        <input type="checkbox" id="open-toggle">
+        <label for="open-toggle" class="gift-box-container" id="giftBox">
             <span class="gift-icon">🎁</span>
             <span class="click-me" id="clickHint">Cliccami per aprire!</span>
-        </button>
+        </label>
 
         <div class="final-message" id="finalMessage">
             Tanti auguri super Simo! ❤️🎂
@@ -265,35 +270,36 @@
     </section>
 
     <script>
-        var giftBtn = document.getElementById('giftBtn');
+        var toggle = document.getElementById('open-toggle');
         var voucher = document.getElementById('voucher');
         var timerEl = document.getElementById('timer');
         var clickHint = document.getElementById('clickHint');
         var finalMessage = document.getElementById('finalMessage');
-        var destructBox = document.getElementById('destructBox');
+        var giftBox = document.getElementById('giftBox');
+        var started = false;
 
-        giftBtn.onclick = function() {
-            giftBtn.style.display = 'none';
-            voucher.style.display = 'block';
-            voucher.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        toggle.onchange = function() {
+            if (toggle.checked && !started) {
+                started = true;
+                voucher.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-            var sec = 60;
+                var sec = 60;
+                var countdown = setInterval(function() {
+                    sec = sec - 1;
+                    var displaySec = sec < 10 ? '0' + sec : sec;
+                    timerEl.textContent = '00:' + displaySec;
 
-            var countdown = setInterval(function() {
-                sec = sec - 1;
-                var displaySec = sec < 10 ? '0' + sec : sec;
-                timerEl.textContent = '00:' + displaySec;
-
-                if (sec <= 0) {
-                    clearInterval(countdown);
-                    voucher.style.display = 'none';
-                    giftBtn.style.display = 'inline-block';
-                    giftBtn.disabled = true;
-                    clickHint.textContent = 'Pacco richiuso!';
-                    finalMessage.style.display = 'block';
-                    giftBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }, 1000);
+                    if (sec <= 0) {
+                        clearInterval(countdown);
+                        toggle.checked = false;
+                        toggle.disabled = true;
+                        giftBox.style.cursor = 'default';
+                        clickHint.textContent = 'Pacco richiuso!';
+                        finalMessage.style.display = 'block';
+                        giftBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }, 1000);
+            }
         };
     </script>
 
