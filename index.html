@@ -6,232 +6,67 @@
     <title>Tanti Auguri 60 Anni!</title>
     <style>
         @import url('https://googleapis.com');
-
         body {
             font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
+            margin: 0; padding: 0;
             background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            color: #333;
-            text-align: center;
-            overflow-x: hidden;
+            color: #333; text-align: center; overflow-x: hidden;
         }
-
         .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 20px;
             background: radial-gradient(circle, #fff5f5 0%, #ffe3e3 100%);
         }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            color: #d63031;
-            margin: 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-            animation: fadeInDown 1.2s ease-out;
-        }
-
-        .scroll-hint {
-            margin-top: 40px;
-            font-size: 1.1rem;
-            color: #636e72;
-            animation: bounce 2s infinite;
-        }
-
+        .hero h1 { font-size: 3.2rem; color: #d63031; margin: 0; }
+        .scroll-hint { margin-top: 40px; font-size: 1.1rem; color: #636e72; animation: bounce 2s infinite; }
         .gift-section {
-            min-height: 100vh;
-            padding: 60px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            min-height: 100vh; padding: 60px 20px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
-
-        .intro-text {
-            font-size: 1.4rem;
-            color: #2d3436;
-            max-width: 600px;
-            margin-bottom: 30px;
-            font-weight: 300;
-        }
-
-        /* TRUCCO PURO HTML/CSS PER APRIRE IL PACCO SENZA RISCHI */
-        #open-toggle {
-            display: none;
-        }
-
+        .intro-text { font-size: 1.4rem; color: #2d3436; max-width: 600px; margin-bottom: 30px; font-weight: 300; }
+        #open-toggle { display: none; }
         .gift-box-container {
-            display: inline-block;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            margin: 20px 0;
-            padding: 25px 45px;
-            border-radius: 20px;
-            background: #ffffff;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
+            display: inline-block; cursor: pointer; transition: transform 0.3s ease;
+            margin: 20px 0; padding: 25px 45px; border-radius: 20px;
+            background: #fff; box-shadow: 0 8px 25px rgba(0,0,0,0.1);
         }
-
-        .gift-box-container:hover, .gift-box-container:active {
-            transform: scale(1.08);
-        }
-
-        .gift-icon {
-            font-size: 6rem;
-            display: block;
-            animation: shake 2.5s infinite;
-        }
-
-        .click-me {
-            display: block;
-            font-size: 1.1rem;
-            color: #d63031;
-            font-weight: 600;
-            margin-top: 10px;
-        }
-
+        .gift-box-container:hover { transform: scale(1.06); }
+        .gift-icon { font-size: 6rem; display: block; animation: shake 2.5s infinite; }
+        .click-me { display: block; font-size: 1.1rem; color: #d63031; font-weight: 600; margin-top: 10px; }
         .voucher {
-            display: none;
-            background: #ffffff;
-            border: 3px dashed #d63031;
-            border-radius: 15px;
-            padding: 30px;
-            max-width: 550px;
-            width: 90%;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            margin-top: 20px;
-            text-align: left;
-            animation: popIn 0.5s ease;
+            display: none; background: #fff; border: 3px dashed #d63031;
+            border-radius: 15px; padding: 25px; max-width: 520px; width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); margin-top: 20px; text-align: left;
         }
-
-        /* Quando si clicca sul pacco, sparisce il pacco e appare il buono */
-        #open-toggle:checked ~ .gift-box-container {
-            display: none;
+        #open-toggle:checked ~ .gift-box-container { display: none; }
+        #open-toggle:checked ~ .voucher { display: block; }
+        .voucher h2 { text-align: center; color: #d63031; font-size: 1.4rem; margin-top: 0; }
+        .question-group { margin-bottom: 18px; background: #f8f9fa; padding: 14px; border-radius: 10px; }
+        .question-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; display: block; }
+        .option-label { display: flex; align-items: center; margin: 8px 0; cursor: pointer; font-size: 1rem; padding: 5px; }
+        .option-label input[type="radio"] {
+            appearance: none; -webkit-appearance: none; width: 20px; height: 20px;
+            border: 2px solid #d63031; border-radius: 4px; margin-right: 12px; position: relative; flex-shrink: 0;
         }
-
-        #open-toggle:checked ~ .voucher {
-            display: block;
+        .option-label input[type="radio"]:checked { background-color: #d63031; }
+        .option-label input[type="radio"]:checked::after {
+            content: '✔'; color: #fff; font-size: 14px; position: absolute; top: -1px; left: 3px;
         }
-
-        .voucher h2 {
-            text-align: center;
-            color: #d63031;
-            font-size: 1.5rem;
-            margin-top: 0;
-        }
-
-        .question-group {
-            margin-bottom: 20px;
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .question-title {
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-            color: #2d3436;
-            display: block;
-        }
-
-        .option-label {
-            display: flex;
-            align-items: center;
-            margin: 8px 0;
-            cursor: pointer;
-            font-size: 1rem;
-            padding: 6px;
-            border-radius: 5px;
-        }
-
-        .option-label:hover {
-            background: #ffeaa7;
-        }
-
-        .option-label input[type="checkbox"] {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 22px;
-            height: 22px;
-            border: 2px solid #d63031;
-            border-radius: 4px;
-            margin-right: 12px;
-            cursor: pointer;
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .option-label input[type="checkbox"]:checked {
-            background-color: #d63031;
-        }
-
-        .option-label input[type="checkbox"]:checked::after {
-            content: '✔';
-            color: white;
-            font-size: 15px;
-            position: absolute;
-            top: -1px;
-            left: 3px;
-        }
-
         .self-destruct {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 2px solid #eee;
-            text-align: center;
-            color: #d63031;
-            font-weight: 600;
+            margin-top: 20px; padding-top: 15px; border-top: 2px solid #eee;
+            text-align: center; color: #d63031; font-weight: 600;
         }
-
-        #timer {
-            font-size: 2.5rem;
-            font-weight: 800;
-            display: block;
-            margin: 10px 0;
-        }
-
+        #timer { font-size: 2.5rem; font-weight: 800; display: block; margin: 8px 0; }
         .final-message {
-            display: none;
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #0984e3;
-            margin-top: 30px;
-            animation: popIn 0.8s ease;
+            display: none; font-size: 2.3rem; font-weight: 800; color: #0984e3; margin-top: 30px;
         }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
-
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @keyframes shake {
             0%, 100% { transform: rotate(0deg); }
-            10%, 30%, 50% { transform: rotate(-8deg); }
-            20%, 40%, 60% { transform: rotate(8deg); }
-            70% { transform: rotate(0deg); }
+            15%, 45% { transform: rotate(-8deg); }
+            30%, 60% { transform: rotate(8deg); }
         }
-
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 2.4rem; }
-            .final-message { font-size: 1.8rem; }
-        }
+        @media (max-width: 600px) { .hero h1 { font-size: 2.3rem; } .final-message { font-size: 1.8rem; } }
     </style>
 </head>
 <body>
@@ -244,9 +79,7 @@
     <section class="gift-section">
         <p class="intro-text">Tanto per rimanere con lo stile familiare... un bel...</p>
 
-        <!-- Interruttore nativo che apre il regalo al 100% -->
         <input type="checkbox" id="open-toggle">
-
         <label for="open-toggle" class="gift-box-container" id="giftBox">
             <span class="gift-icon">🎁</span>
             <span class="click-me" id="clickHint">Cliccami per aprire!</span>
@@ -261,24 +94,24 @@
 
             <div class="question-group">
                 <span class="question-title">1. La meta:</span>
-                <label class="option-label"><input type="checkbox" name="meta" value="Korea"> Korea</label>
-                <label class="option-label"><input type="checkbox" name="meta" value="Portogallo"> Portogallo</label>
-                <label class="option-label"><input type="checkbox" name="meta" value="Sud America"> Sud America</label>
+                <label class="option-label"><input type="radio" name="meta" value="Korea"> Korea</label>
+                <label class="option-label"><input type="radio" name="meta" value="Portogallo"> Portogallo</label>
+                <label class="option-label"><input type="radio" name="meta" value="Sud America"> Sud America</label>
             </div>
 
             <div class="question-group">
                 <span class="question-title">2. Il periodo:</span>
-                <label class="option-label"><input type="checkbox" name="periodo" value="Subito"> Subito</label>
-                <label class="option-label"><input type="checkbox" name="periodo" value="L'anno prossimo"> L'anno prossimo</label>
-                <label class="option-label"><input type="checkbox" name="periodo" value="Tra 5 anni"> Tra 5 anni</label>
+                <label class="option-label"><input type="radio" name="periodo" value="Subito"> Subito</label>
+                <label class="option-label"><input type="radio" name="periodo" value="L'anno prossimo"> L'anno prossimo</label>
+                <label class="option-label"><input type="radio" name="periodo" value="Tra 5 anni"> Tra 5 anni</label>
             </div>
 
             <div class="question-group">
                 <span class="question-title">3. Con chi viaggiare:</span>
-                <label class="option-label"><input type="checkbox" name="compagnia" value="Da sola"> Da sola</label>
-                <label class="option-label"><input type="checkbox" name="compagnia" value="Con la figlia preferita"> Con la figlia preferita</label>
-                <label class="option-label"><input type="checkbox" name="compagnia" value="Con tutta la famiglia"> Con tutta la famiglia</label>
-                <label class="option-label"><input type="checkbox" name="compagnia" value="Con i gatti"> Con i gatti</label>
+                <label class="option-label"><input type="radio" name="compagnia" value="Da sola"> Da sola</label>
+                <label class="option-label"><input type="radio" name="compagnia" value="Con la figlia preferita"> Con la figlia preferita</label>
+                <label class="option-label"><input type="radio" name="compagnia" value="Con tutta la famiglia"> Con tutta la famiglia</label>
+                <label class="option-label"><input type="radio" name="compagnia" value="Con i gatti"> Con i gatti</label>
             </div>
 
             <div class="self-destruct" id="destructBox">
@@ -288,20 +121,44 @@
     </section>
 
     <script>
-        const openToggle = document.getElementById('open-toggle');
-        const voucher = document.getElementById('voucher');
-        const giftBox = document.getElementById('giftBox');
-        const clickHint = document.getElementById('clickHint');
-        const finalMessage = document.getElementById('finalMessage');
-        const destructBox = document.getElementById('destructBox');
-        const timerDisplay = document.getElementById('timer');
+        var toggle = document.getElementById('open-toggle');
+        var timerEl = document.getElementById('timer');
+        var started = false;
+        var sec = 5;
 
-        let timerStarted = false;
-        let timeLeft = 5;
-        let countdownInterval;
+        function checkTimer() {
+            if (started || !toggle.checked) return;
+            var rect = document.getElementById('destructBox').getBoundingClientRect();
+            if (rect.top <= window.innerHeight + 50) {
+                started = true;
+                var iv = setInterval(function() {
+                    sec--;
+                    timerEl.textContent = sec;
+                    if (sec <= 0) {
+                        clearInterval(iv);
+                        var m = document.querySelector('input[name="meta"]:checked');
+                        var p = document.querySelector('input[name="periodo"]:checked');
+                        var c = document.querySelector('input[name="compagnia"]:checked');
+                        if (!m || !p || !c) {
+                            toggle.checked = false;
+                            toggle.disabled = true;
+                            document.getElementById('clickHint').textContent = "Troppo tardi! Il pacco si è richiuso.";
+                            document.getElementById('finalMessage').style.display = "block";
+                            document.getElementById('giftBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        } else {
+                            document.getElementById('destructBox').innerHTML = "<span style='color:#00b894;font-size:1.3rem;'>🎉 Ce l'hai fatta! Tanti auguri super Simo! ❤️</span>";
+                        }
+                    }
+                }, 1000);
+            }
+        }
 
-        // Scelta singola per ogni domanda
-        document.querySelectorAll('.voucher input[type="checkbox"]').forEach(function(cb) {
-            cb.addEventListener('change', function() {
-                if (this.checked) {
-                    document.querySelectorAll('input[name="' + this.name + '"]').forEach(function(other) {
+        toggle.addEventListener('change', function() {
+            if (this.checked) {
+                setTimeout(checkTimer, 300);
+                window.addEventListener('scroll', checkTimer);
+            }
+        });
+    </script>
+</body>
+</html>
