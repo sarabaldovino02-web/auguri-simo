@@ -256,7 +256,8 @@
             </div>
 
             <div class="self-destruct" id="destructBox">
-                ⚠️ Il buono si autodistruggerà tra <span id="timer">5</span> secondi se non completato!
+                Completa tutte e 3 le scelte... ⚠️<br>
+                Il buono si autodistruggerà tra <span id="timer">5</span> secondi!
             </div>
         </div>
     </section>
@@ -268,39 +269,36 @@
         var clickHint = document.getElementById('clickHint');
         var finalMessage = document.getElementById('finalMessage');
         var destructBox = document.getElementById('destructBox');
+        var timerStarted = false;
 
         giftBtn.onclick = function() {
             giftBtn.style.display = 'none';
             voucher.style.display = 'block';
             voucher.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            var sec = 5;
-            timerEl.textContent = sec;
-
-            var countdown = setInterval(function() {
-                sec = sec - 1;
-                timerEl.textContent = sec;
-
-                if (sec <= 0) {
-                    clearInterval(countdown);
-                    var m = document.querySelector('input[name="meta"]:checked');
-                    var p = document.querySelector('input[name="periodo"]:checked');
-                    var c = document.querySelector('input[name="compagnia"]:checked');
-
-                    if (!m || !p || !c) {
-                        voucher.style.display = 'none';
-                        giftBtn.style.display = 'inline-block';
-                        giftBtn.disabled = true;
-                        clickHint.textContent = 'Pacco richiuso!';
-                        finalMessage.style.display = 'block';
-                        giftBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    } else {
-                        destructBox.innerHTML = '<span style="color:#00b894;font-size:1.3rem;">🎉 Ce l\'hai fatta! Tanti auguri super Simo! ❤️</span>';
-                    }
-                }
-            }, 1000);
         };
-    </script>
 
-</body>
-</html>
+        var radios = document.querySelectorAll('input[type="radio"]');
+        for (var i = 0; i < radios.length; i++) {
+            radios[i].onchange = function() {
+                var m = document.querySelector('input[name="meta"]:checked');
+                var p = document.querySelector('input[name="periodo"]:checked');
+                var c = document.querySelector('input[name="compagnia"]:checked');
+
+                if (m && p && c && !timerStarted) {
+                    timerStarted = true;
+                    destructBox.innerHTML = '⚠️ Scelte registrate! Il buono si autodistruggerà tra <span id="timer">5</span> secondi!';
+                    destructBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                    var sec = 5;
+                    var currentTimerEl = document.getElementById('timer');
+
+                    var countdown = setInterval(function() {
+                        sec = sec - 1;
+                        currentTimerEl.textContent = sec;
+
+                        if (sec <= 0) {
+                            clearInterval(countdown);
+                            voucher.style.display = 'none';
+                            giftBtn.style.display = 'inline-block';
+                            giftBtn.disabled = true;
+                            clickHint.textContent = 'Pacco richiuso!';
