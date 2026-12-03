@@ -37,7 +37,7 @@
 
         .scroll-hint {
             margin-top: 40px;
-            font-size: 1rem;
+            font-size: 1.1rem;
             color: #636e72;
             animation: bounce 2s infinite;
         }
@@ -59,14 +59,20 @@
             font-weight: 300;
         }
 
+        /* TRUCCO PURO HTML/CSS PER APRIRE IL PACCO SENZA RISCHI */
+        #open-toggle {
+            display: none;
+        }
+
         .gift-box-container {
+            display: inline-block;
             cursor: pointer;
             transition: transform 0.3s ease;
             margin: 20px 0;
-            padding: 20px 40px;
+            padding: 25px 45px;
             border-radius: 20px;
-            background: rgba(255, 255, 255, 0.7);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            background: #ffffff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -77,7 +83,7 @@
 
         .gift-icon {
             font-size: 6rem;
-            display: inline-block;
+            display: block;
             animation: shake 2.5s infinite;
         }
 
@@ -100,7 +106,16 @@
             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
             margin-top: 20px;
             text-align: left;
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: popIn 0.5s ease;
+        }
+
+        /* Quando si clicca sul pacco, sparisce il pacco e appare il buono */
+        #open-toggle:checked ~ .gift-box-container {
+            display: none;
+        }
+
+        #open-toggle:checked ~ .voucher {
+            display: block;
         }
 
         .voucher h2 {
@@ -133,7 +148,6 @@
             font-size: 1rem;
             padding: 6px;
             border-radius: 5px;
-            transition: background 0.2s;
         }
 
         .option-label:hover {
@@ -230,10 +244,13 @@
     <section class="gift-section">
         <p class="intro-text">Tanto per rimanere con lo stile familiare... un bel...</p>
 
-        <div class="gift-box-container" id="giftBox" role="button" tabindex="0">
+        <!-- Interruttore nativo che apre il regalo al 100% -->
+        <input type="checkbox" id="open-toggle">
+
+        <label for="open-toggle" class="gift-box-container" id="giftBox">
             <span class="gift-icon">🎁</span>
             <span class="click-me" id="clickHint">Cliccami per aprire!</span>
-        </div>
+        </label>
 
         <div class="final-message" id="finalMessage">
             Tanti auguri super Simo! ❤️🎂
@@ -271,33 +288,20 @@
     </section>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            let countdownInterval;
-            let timeLeft = 5;
-            let isOpened = false;
-            let timerStarted = false;
+        const openToggle = document.getElementById('open-toggle');
+        const voucher = document.getElementById('voucher');
+        const giftBox = document.getElementById('giftBox');
+        const clickHint = document.getElementById('clickHint');
+        const finalMessage = document.getElementById('finalMessage');
+        const destructBox = document.getElementById('destructBox');
+        const timerDisplay = document.getElementById('timer');
 
-            const giftBox = document.getElementById('giftBox');
-            const voucher = document.getElementById('voucher');
-            const finalMessage = document.getElementById('finalMessage');
-            const clickHint = document.getElementById('clickHint');
-            const destructBox = document.getElementById('destructBox');
-            const timerDisplay = document.getElementById('timer');
+        let timerStarted = false;
+        let timeLeft = 5;
+        let countdownInterval;
 
-            // Gestione scelta singola per gruppo
-            document.querySelectorAll('input[type="checkbox"]').forEach(function(checkbox) {
-                checkbox.addEventListener('change', function() {
-                    if (this.checked) {
-                        const groupName = this.name;
-                        document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(other) {
-                            if (other !== checkbox) other.checked = false;
-                        });
-                    }
-                });
-            });
-
-            // Apertura pacco regalo al click o tocco
-            giftBox.addEventListener('click', function() {
-                if (isOpened) return;
-                isOpened = true;
-
+        // Scelta singola per ogni domanda
+        document.querySelectorAll('.voucher input[type="checkbox"]').forEach(function(cb) {
+            cb.addEventListener('change', function() {
+                if (this.checked) {
+                    document.querySelectorAll('input[name="' + this.name + '"]').forEach(function(other) {
